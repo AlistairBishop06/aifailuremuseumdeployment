@@ -1,0 +1,730 @@
+# AI Failure Case Studies
+
+## Case Study 1: The Outdated Inundation
+
+### Domain
+Environmental Management / Urban Planning
+
+### Deployment Context
+A coastal city council decided to use a AI-driven "Flood Guard" dashboard to determine which neighborhoods they shoul look to raies up.
+### Intended Use
+to provide real time risk assesemnts for areasof flood risk
+
+### System Type
+Predictive Modeling / Risk Assessment
+
+### Inputs and Assumptions
+- **Historical Rainfall Data:** 30 years of rainfall records.
+- **Topography:**  elevation maps from a 2010 geological survey.
+- **Assumption:** Sea-level rise would follow linear historical trends rather than accelerating.
+
+### Outputs Presented to Users
+- **Color-coded Risk Maps:**  High Risk to Low Risk.
+- **Projected Insurance Premiums:** Estimated costs based on location.
+
+### What Went Wrong
+The system produced misleading flood risk maps because it used on outdated data that did not account for recent  sea-level rises .
+
+### How the Failure Was Detected
+A unexpected enormous flood event occurred twice in three years, submerging neighborhoods marked as "Low Risk" on the dashboard.
+
+### Who Was Affected
+- **Homeowners:** Families in "Safe" zones lost uninsured property.
+- **Urban Planners:** Approved dangerous developments based on the AI.
+- **Emergency Services:** Resourced the wrong areas during the storm.
+
+### Data Issues
+- **Temporal Decay:** Training data was to old.
+- **Static Inputs:** Failed to update land-use changes.
+
+### Technical Choices
+- **Regression Modeling:** Chosen for simplicity but failed to capture non-linear climate shifts.
+- **Over-Smoothing:** The AI "cleaned" the map, removing small but vital drainage details.
+
+### Organisational / Governance Factors
+- **Budget Constraints:** Refusal to fund annual LIDAR updates.
+- **Automation Bias:** Officials stopped manual field inspections.
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** the system was launched in 2021 using outdated data.
+- **Trigger Event:** record breaking rain fall 
+- **Failure Event:** Maps showed "safe" zones for areas that were 2 feet underwater.
+- **Detection:** citizens reported the failure on social media 
+- **Aftermath:** Council was faced  with class action lawsuits and thesystem decommissioned.
+
+### Lessons Learned
+- AI models for environmental risk must have a "data expiration date."
+- Visual authority does not equal factual accuracy.
+- Local knowledge must act as a "sanity check" for algorithmic outputs.
+
+### Quiz
+- **Q:** Why did the AI system fail to predict the floods in the safe zones?
+- **A:** It used outdated topography and rainfall data that didn't reflect current climate reality.
+- **Q:** What was the primary visual failure?
+- **A:** The map looked authoritative but omitted the key assumption of static sea levels.
+
+---
+
+## Case Study 2: The Resolution Mirage
+
+### Domain
+Agricultural Surveillance
+
+### Deployment Context
+AI was used to monitor deforestation in coffee plantations 
+
+### Intended Use
+to flag plantations if they were getting to close to protected areas 
+
+### System Type
+Computer Vision and classifiction 
+
+### Inputs and Assumptions
+- **Satellite Imagery:** Publicly available imagery.
+- **Assumption:** If a pixel is majority green, then its classified as "Forest."
+
+### Outputs Presented to Users
+- **Deforestation Alerts:** Automatic emails sent to plantaitions when the encoach on the forest.
+
+### What Went Wrong
+it struggled to distinguisg between rainforest and coffe trees in the pkantation leeding to wrongfull classifications 
+
+### How the Failure Was Detected
+farmers spoke to the desingers after reciveing emails saying they were encroaching on rianforest but in reality they were growing cofee beans under the canopy 
+
+### Who Was Affected
+- **Small-hold Farmers:** Lost "Fair Trade" certifications and income.
+- **Coffee Importers:** Cancelled valid contracts based on false AI data.
+
+### Data Issues
+- **Resolution Mismatch:** inadequet precision + failure to encorperaet the fact that it could be grown under the canaopy 
+- **Class Ambiguity:** failure to distinguish between cofee plantions and rainforest 
+
+### Technical Choices
+- **Cost-Saving:** Chose free, low-res satellite images.
+
+### Organisational / Governance Factors
+- **Lack of Appeals Process:** data was published saying teh coffe comapnys wernt follwoing ethicall practices resulting in back lash and  order cancellation.
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** System deployed 
+- **Trigger Event:** Farmers cross croping to  improve soil health.
+- **Failure Event:** AI flagged corss cropping as deforestation
+- **Detection:** Audit by geographer lead to discovery resolution error.
+- **Aftermath:** the company  issued a public apology and helped the reinsation of there credentials 
+
+### Lessons Learned
+- dont try use a model on images with a higer resalution images that it was trained on 
+
+
+### Quiz
+- **Q:** What was mismatch led to the issue ?
+- **A:** using the model on higher qualkity images than it was trained on
+- **Q:** Why were farmers unfairly penalized?
+- **A:** Tthe model couldnt tell the diffrence between the crops and rainforest
+---
+
+## Case Study 3: The Overconfident Credit Dashboard
+
+### Domain
+Fintech 
+
+### Deployment Context
+a bank used a modle to help bankers approve loans for small busineses 
+
+### Intended Use
+to provide an proabilty of re payment 
+
+### System Type
+Decision Support System 
+
+### Inputs and Assumptions
+- **Inputs:** Cash flow from past years , current market , debts 
+- **Assumption:** an high probabilty of re payemnt means they will re pay there loan 
+
+### Outputs Presented to Users
+- **The "Success Dial":** A single percentage score ).
+- **Missing Info:** no way to show how certain the model was of their prediction .
+
+### What Went Wrong
+The didnt show unccertantiy , leading to over-confident conclusions. led to teh approval of risky loans. 
+
+### How the Failure Was Detected
+During a minor market dip, the bank suffered alosses on loans that were labeld as high confidence.
+
+### Who Was Affected
+- **Loan Officers:** Reputations ruined by trusting the modle 
+- **The Bank:** Faced a liquidity crisis due to bad debt.
+
+### Data Issues
+- **Sparse Data:** For new businesses, the AI was "guessing" based on limited data 
+
+### Technical Choices
+- **UI Simplification:** Designers removed error bars to make the dashboard less clustered
+
+### Organisational / Governance Factors
+- **KPI Alignment:** Officers were rewarded for volume encouraging them to not carry out additinol research
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** Dashboard rolled out 
+- **Trigger Event:** Local economic downturn
+- **Failure Event:** Massive loan defaults
+- **Detection:** Internal audit of Success Probabilities vs. actual outcomes
+- **Aftermath:** Re-training of staff and redesign of the UI 
+
+### Lessons Learned
+- Dashboards must display confidence intervals or uncertainty metrics.
+- 
+
+### Quiz
+- **Q:** How did the User Interface contribute to failure?
+- **A:** It hid uncertainty, making the AI's guesses look like certainties.
+- **Q:** What was the result?
+- **A:** approval of loans that shouldnt of been 
+
+---
+
+
+
+## Case Study 4: The Out-of-Context Arid Agriculture
+
+### Domain
+Agriculture 
+
+### Deployment Context
+an ai rainfall prediction system thta was modeled for rainy climates was sold to an vinyard on a arid climate
+
+### Intended Use
+so they could fidn out how much water to use for their drip irragtion system 
+
+### System Type
+Autonomous Control System
+
+### Inputs and Assumptions
+- **Soil Moisture Levels:** from under groud oprobes 
+- **Assumption:** dry soil increases irragation system 
+
+### Outputs Presented to Users
+- **Irrigation Logs:** reports of water volume used.
+- **Soil Health Score:** A  of moisture consistency.
+
+### What Went Wrong
+the climaet the syetme was deployed on varied from the climate where the system was created 
+
+### How the Failure Was Detected
+Visual inspection found t he soil in the vinyard was dry and patchy 
+
+### Who Was Affected
+- **Vineyard Owners:** Lost an entire season's high-value export crop
+- **Local Workers:** layoffs due to the harvest failure
+
+### Data Issues
+- **Contextual Bias:** Training data lacked  arid environmental parameters.
+- **Sensor Misinterpretation:** Sensors were calibrated for peat did not read correctly in sandy soil.
+
+### Technical Choices
+- **Hard-Coded Thresholds:** The AI used "wet/dry" definitions that wernt geographically transferable.
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** System installed 
+- **Trigger Event:** major summer heatwave.
+- **Failure Event:** model maintained wrong  drip rates for the heat wave.
+- **Detection:** Detected 3 weeks later when vines turned brown.
+- **Aftermath:** The vineyard sued the tech provider for the system not being fit for purpose
+
+### Lessons Learned
+.
+- Universal AI dosnt work in  biological contexts.
+
+### Quiz
+- **Q:** Why did the AI fail to keep the plants alive?
+- **A:** It applied irrigation logic designed for a temperate climate to a desert.
+- **Q:** What was the primary error?
+- **A:** High evaporation rates were not accounted for in the original training data.
+
+---
+
+
+## Case Study 5: The Authoritative Air Quality Omission
+
+### Domain
+Public Health 
+
+### Deployment Contextan app that notifies citizens when its safe to exersise outside
+
+### Intended Use
+to provide a saftey raitting based on air quality
+
+### System Type
+Public Advisory
+
+### Inputs and Assumptions
+- **Sensor Data:** Network of  sensors across the city.
+- **Assumption:** PM.5 is only usabel metric
+
+### Outputs Presented to Users
+- **The "Safety Index":** A number from 1 to 100.
+
+
+### What Went Wrong
+The visualisation looked authoritative but omitted key assumptions. It ignored ground-level Ozone and NO2.
+### How the Failure Was Detected
+peopel admitted for respiratory distress on a day the app labeled "Perfect."
+
+### Who Was Affected
+- **Vulnerable Citizens:** Elderly people and asthmatics who trusted the "Safe" raitting .
+- **Athletes:** peopel who exercised in toxic conditions 
+
+### Data Issues
+- **Metric Exclusion:** too foucused on one pollutent and not others
+- **False Precision:** A score of 100 implied absolute safety when it only meant low if the polutent monitored 
+
+### Technical Choices
+- **UI Design:** a score that based of one metric hides the whole story 
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** App launched 
+- **Trigger Event:** Stagnant high-pressure system trapped NO2 at street level
+- **Failure Event:** App displayed 98/100 while smog was visible.
+- **Detection:** Hospitals reported a 300% increase in respitory cases 
+- **Aftermath:** people were exposed yo harmful levels of pollutent based of them using the app as a guid line 
+
+### Lessons Learned
+- Summarization of complex data must include "What this score doesn't measure."
+  
+
+### Quiz
+- **Q:** Why was the 100/100 score misleading?
+- **A:** as it only measured one type of pollutant while omitting dangerous gases.
+- **Q:** How did the UI contribute to the harm?
+- **A:** didnt show what the score didnt take into acount 
+
+---
+
+## Case Study 6: The "Ghost Lane" Traffic Optimizer
+
+### Domain
+Autonomous Transportation
+
+### Deployment ContextAi used to controll a traffic light systemn , with the idea of removing congestion 
+
+### Intended Use
+Tdynamicallay adjust the lighst that the system controll based of traffic volume , speed and position
+
+### System Type
+ Control System
+
+### Inputs and Assumptions
+- **Video Feeds:** Cameras at  intersections.
+- **Assumption:** Large objects moving above 10km/h are vehicles and stationary objects are ignored after 5 minutes.
+
+### What Went Wrong
+The system was deployed in a  different city from its training (modern US cities). In narrow European streets, the AI misclassified outdoor cafe umbrellas as stationary delivery trucks, keeping lights red indefinitely.
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** System activated 
+- **Trigger Event:** A sunny Friday when cafes opened umbrellas.
+- **Failure Event:** A gridlock that lasted >6 hours.
+- **Detection:** Police officers had to physically cover the sensors
+- **Aftermath:** The city reverted to fixed timers. 
+
+### Lessons Learned
+- Visual object detection is highly sensitive 
+- Systems need a manual override.
+
+### Quiz
+- **Q:** What environmental difference caused the failure?
+- **A:** The AI was trained on modern US cities but deployed in a historic European city 
+- **Q:** What specific object did the AI misclassify?
+- **A:** Outdoor cafe umbrellas, which it mistook for delivery trucks.
+
+---
+
+## Case Study 7: The Confidence-Blind Wildlife Tracker
+
+### Domain
+Conservation Biology
+
+### Deployment Context
+ai model to track the population of an nearly extinct clouded leopard
+
+### Intended Use
+counting animals from remote camera trap images.
+
+### What Went Wrong
+The decision dashboard hid uncertainty. it would often makr blurry shaped as leopords with non 100% uncertantiy , but as the uncrtanty wasnt shown , it was unclear that the model  wasn uncertain it was an leopard.
+
+### How the Failure Was Detected
+manual checking of images that were marked as leopard  revealling 60% were false positives
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** system implemented
+- **Failure Event:** the system overestimated the population 
+- **Aftermath:** oversetimated population led to loss of funding for conservation problems 
+
+### Lessons Learned
+consercatuion decisions could never be fully autiomated withouthuman approval 
+### Quiz
+- **Q:** What did the dashboard hide that led to poor decisions?
+- **A:** Uncertainty
+- **Q:** What was the tragic consequence of the overestimation?
+- **A:** Conservation funding was withdrawn
+---
+
+## Case Study 8: The Resolution-Blurred Property Line
+
+### Domain
+Legal Tech
+
+### Deployment Context
+AI was used to check incroachments on property boundries
+
+### What Went Wrong
+the system used 1 pixel as 2 meters o if there was a blurry pixel on teh boudrie the system would classify it as an encroachment 
+
+### Who Was Affected
+- **Homeowners:** Received told to move their fences based of false classifications
+- **Legal System:** backlog due to cases with false reports
+
+### Lessons Learned
+ should not automnate task that will lead to lega reprocusions 
+### Quiz
+- **Q:** What was the resolution problem?
+- **A:** Each pixel represented 2 meters leading to a marginal erro 
+- **Q:** Why is this particularly problematic for legal applications?
+- **A:** laws rewuire precision , cant make cases  without convincing evidence 
+
+---
+
+
+
+## Case Study 9: The Outdated Pandemic Supply Chain
+
+### Domain
+Logistics 
+### Deployment Context
+an automated invatory tracker 
+
+### Intended Use
+to try top minimise storage costs it would only order when it was gonna be needed
+
+### What Went Wrong
+trained on data from 2018 , there was an outbreak in 2026 due to increse usage led to the hospital riunning out of supplies 
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** deployment 
+- **Failure Event:** PPE stocks ran out 
+- **Detection:** re use of single used PPE.
+- **Aftermath:** modle was replaced with an modle that oreders just in case
+
+### Lessons Learned
+models must acount for un for seen circumstanecs were situstions ore non linear or prone to variabilty 
+
+### Quiz
+- **Q:** What time period was the AI trained on?
+- **A:** 2018–2019 
+- **Q:** What replacement model did the hospital adopt?
+- **A:** A "Just-in-Case"
+
+---
+
+## Case Study 10: The Authoritative Sea-Wall Projection
+
+### Domain
+Civil Engineering 
+
+### Deployment Context
+AAI modle to desing the height of an sea wall
+
+### Intended Use
+predict sea level rise 
+
+### What Went Wrong
+didi not take into account that the land could sink not that sea level woudl rise 
+
+### Lessons Learned
+AI model mustr state what modles are not included 
+
+### Quiz
+- **Q:** What critical geological factor did the AI omit?
+- **A:** land sinking 
+
+
+---
+
+## Case Study 11: The Subsurface Blind Spot
+
+### Domain
+Civil Engineering
+
+### Deployment Context
+predicting sinholes based of road levels based of traffic vibrations 
+
+### Intended Use
+identify where areas have sinking soil before the sink hole itself apears
+
+### System Type
+Predictive Maintenance
+
+### Inputs and Assumptions
+- **Seismic Sensors:** sensors placedunder the road
+- **Assumption:** Surface vibrations are an acurate measurment to predict road erasure 
+
+### Outputs Presented to Users
+- **Risk Map:** A digital twin of the city with compromised or safe
+- **Maintenance Priority List:** rank streets based on urgancy 
+
+### What Went Wrong
+didnt acount for damge by other means e.g dampness
+diffrent surfaces could mask the level of vibnbrations 
+
+### How the Failure Was Detected
+an acident was caused sue to a sink whole in an area that was deemed safe 
+
+### Who Was Affected
+- **Commuters:** Public safety compromised.
+- **City Maintenance:** Budgets used for roads that were demed needing fixing but were not in reality 
+
+### Lessons Learned
+- Surface vibrations alone was  insufficant 
+
+### Quiz
+- **Q:** What physical phenomenon did the AI fail to account for?
+- **A:** The dampening effect 
+
+
+---
+
+## Case Study 12: The Arctic Drift Bias
+
+### Domain
+Maritime Logistics / Climate Research
+
+### Deployment Context
+An autonomous navigation AI for icebreakers operating in the Northern Sea Route.
+
+### Intended Use
+To find the most fuel-efficient path through thinning Arctic ice.
+
+### System Type
+Autonomous Navigation / Pathfinding
+
+### Inputs and Assumptions
+- **Historical Ice Thickness:** Data from 2000–2015.
+- **Assumption:** Ice floe movement patterns are cyclical and predictable based on 20th-century models.
+
+### What Went Wrong
+The system produced misleading routes due to outdated data. It was trained on "Old Ice" patterns, but the 2026 Arctic environment consisted mostly of "New Ice," which moves and breaks 40% faster. The AI led a fleet into a "clear" channel that closed behind them in hours due to rapid drift.
+
+### Timeline of Failure + Aftermath
+- **Initial Setup:** Deployed for the summer transit season.
+- **Trigger Event:** An unpredicted shift in wind direction.
+- **Failure Event:** Three vessels became ice-locked in a "guaranteed clear" route.
+- **Aftermath:** Expensive rescue operations were required; the AI was grounded for lack of real-time adaptability.
+
+### Lessons Learned
+- Climate change creates fundamentally new environmental conditions that historical data cannot predict.
+- Navigation systems in rapidly changing environments need real-time adaptability, not just historical patterns.
+
+### Quiz
+- **Q:** What was the key difference between "Old Ice" and "New Ice"?
+- **A:** New Ice moves and breaks 40% faster than the Old Ice the AI was trained on.
+- **Q:** Why couldn't the AI adapt to the changing conditions?
+- **A:** It relied on historical patterns from 2000–2015 and lacked real-time adaptability to respond to rapid ice movements.
+
+---
+
+## Case Study 13: The High-Altitude Diagnostic
+
+### Domain
+Healthcare / Telemedicine
+
+### Deployment Context
+A medical diagnostic AI deployed in high-altitude Andean villages to identify respiratory issues via pulse oximetry.
+
+### Intended Use
+To flag patients who need emergency oxygen or transport to a lower altitude.
+
+### What Went Wrong
+The system was deployed in a context very different from the one it was trained for. The AI was trained on a dataset of patients living at sea level. At 4,000 meters, healthy humans have naturally lower oxygen saturation. The AI flagged the entire population as being in "Critical Respiratory Failure," triggering unnecessary mass evacuations and panic.
+
+### Data Issues
+- **Contextual Blindness:** Failed to normalize "healthy" baselines for specific environmental pressures (altitude).
+- **Population Bias:** Training data lacked representation from high-altitude residents.
+
+### Lessons Learned
+- Medical AI must be trained on populations that reflect the deployment context's environmental conditions.
+- "Normal" physiological ranges are not universal—they vary significantly with altitude, climate, and population genetics.
+
+### Quiz
+- **Q:** What was the "Out-of-Distribution" factor in this case?
+- **A:** Altitude—the AI's training data only represented sea-level physiology.
+- **Q:** What happened when the AI was deployed at 4,000 meters?
+- **A:** It flagged the entire healthy population as being in critical respiratory failure because lower oxygen saturation is normal at high altitude.
+
+---
+
+## Case Study 14: The Solar Microgrid Blackout
+
+### Domain
+Energy / Smart Grids
+
+### Deployment Context
+An AI-managed solar microgrid for a remote island community.
+
+### Intended Use
+To balance battery discharge and solar intake to ensure 24/7 power.
+
+### What Went Wrong
+The decision dashboard hid uncertainty. During a week of heavy fog, the AI predicted a 90% chance of "Enough Storage," but its confidence interval was actually very wide due to a malfunctioning sensor. The dashboard only showed the 90% figure, so the community didn't conserve power. The grid collapsed at 2 AM.
+
+### Who Was Affected
+- **Local Hospital:** Lost refrigeration for temperature-sensitive vaccines.
+- **Small Businesses:** Experienced data loss and equipment damage.
+
+### Lessons Learned
+- Energy systems must display uncertainty ranges, especially when sensor reliability is questionable.
+- Critical infrastructure decisions should never rely on point estimates without confidence intervals.
+
+### Quiz
+- **Q:** What did the dashboard hide from users?
+- **A:** The wide confidence interval caused by a malfunctioning sensor—it only showed the 90% prediction without the uncertainty.
+- **Q:** What critical consequence occurred at 2 AM?
+- **A:** The grid collapsed, causing the hospital to lose vaccine refrigeration and businesses to suffer data loss.
+
+---
+
+## Case Study 15: The Precision-Mismatched Firebreak
+
+### Domain
+Emergency Services / Disaster Response
+
+### Deployment Context
+An AI system used to direct the placement of controlled burns to stop advancing wildfires.
+
+### What Went Wrong
+A land-cover classification was used beyond its spatial resolution. The AI used 50-meter satellite pixels to determine "burnable fuel." It missed a 10-meter wide dry drainage ditch (invisible at that resolution), which acted as a fuse, carrying the fire directly into a residential area the AI labeled as "Protected by Firebreak."
+
+### Lessons Learned
+- High-stakes tactical decisions require sub-meter resolution; satellite data is often too "blurry" for life-safety applications.
+
+### Quiz
+- **Q:** What spatial resolution did the AI use?
+- **A:** 50-meter pixels, which were too coarse to detect a 10-meter wide drainage ditch.
+- **Q:** How did this resolution mismatch lead to disaster?
+- **A:** The AI missed the dry ditch, which acted as a fuse and carried fire into a residential area the AI thought was protected.
+
+---
+
+## Case Study 16: The Invisible Urban Heat Island
+
+### Domain
+Social Services / Public Policy
+
+### Deployment Context
+An AI used to allocate "Cooling Center" funding based on projected urban temperatures.
+
+### What Went Wrong
+The visualization looked authoritative but omitted key assumptions—specifically, it didn't account for building materials (brick vs. glass). It used a general "neighborhood average," failing to see that specific low-income apartment blocks reached 10 degrees higher than the street level. Funding was diverted to wealthier, tree-lined areas that looked "red" on the map but felt much cooler in reality.
+
+### Lessons Learned
+- Urban temperature modeling must account for micro-climate variations at the building level, not just neighborhood averages.
+- Funding allocation AI must be tested for equity impacts across socioeconomic groups.
+
+### Quiz
+- **Q:** What critical variable did the AI omit?
+- **A:** Building materials (brick vs. glass) and their differential heat retention properties.
+- **Q:** Who was harmed by this omission?
+- **A:** Low-income residents in apartment blocks that were 10 degrees hotter than the neighborhood average but didn't receive cooling center funding.
+
+---
+
+## Case Study 17: The Outdated Bio-Security Filter
+
+### Domain
+Agriculture / Pest Control
+
+### Deployment Context
+An AI drone system designed to identify and spray invasive "Spotted Lanternflies" in vineyards.
+
+### What Went Wrong
+The system produced misleading results due to outdated data. The AI was trained on the adult stage of the insect. In early spring, the insects were in their nymph stage, which looks completely different. The AI ignored millions of nymphs, allowing the infestation to explode before the "adult" training data became relevant.
+
+### Lessons Learned
+- Biological AI must account for all life stages, not just the most visually distinctive phase.
+- Pest control systems need seasonal awareness and multi-stage training data.
+
+### Quiz
+- **Q:** What life stage was the AI trained to recognize?
+- **A:** Only the adult stage of the Spotted Lanternfly.
+- **Q:** Why did the infestation explode?
+- **A:** The AI ignored millions of nymphs in early spring because they look completely different from adults, allowing the population to grow unchecked.
+
+---
+
+## Case Study 18: The Forest Carbon Credit Mirage
+
+### Domain
+Finance / Sustainability
+
+### Deployment Context
+An AI used by an exchange to verify carbon offsets by measuring forest density.
+
+### What Went Wrong
+The land-cover classification was used beyond its spatial resolution. The AI counted "green pixels" as carbon-sequestering trees. However, the resolution was so low it couldn't distinguish between a 50-year-old oak tree and a dense patch of invasive, fast-growing vines covering a dead stump. The "Carbon Credits" sold were essentially backed by weeds.
+
+### Lessons Learned
+- Carbon credit verification requires ground-truthing and species-level identification, not just "greenness" detection.
+- Financial instruments based on environmental data must use verification methods appropriate to the economic value at stake.
+
+### Quiz
+- **Q:** Why did this case fail commercially?
+- **A:** It used low-resolution land-cover data that couldn't distinguish between high-value trees and low-value invasive weeds.
+- **Q:** What were the carbon credits actually backed by?
+- **A:** Often just invasive vines and weeds covering dead stumps, not legitimate carbon-sequestering forests.
+
+---
+
+## Case Study 19: The Arid-Logic Flood Barrier
+
+### Domain
+Water Management
+
+### Deployment Context
+An autonomous sluice-gate system in a region that recently shifted from arid to monsoon-heavy due to climate change.
+
+### What Went Wrong
+The system was deployed in a context very different from its training. Trained on data from 1990–2010 when the region was a desert, the AI was programmed to "Save Every Drop." When the first major monsoon hit, the AI kept the gates closed to "save" the water, causing the reservoir to overflow and flood the town.
+
+### Lessons Learned
+- Water management AI must be continuously updated as climate patterns shift.
+- Systems optimized for scarcity can become dangerous when abundance suddenly occurs.
+
+### Quiz
+- **Q:** What climate shift did the AI fail to account for?
+- **A:** The region shifted from arid desert conditions to monsoon-heavy rainfall due to climate change.
+- **Q:** Why did the AI cause a flood?
+- **A:** It was programmed to "save every drop" based on 1990–2010 desert data, so it kept gates closed during the monsoon, causing the reservoir to overflow.
+
+---
+
+## Case Study 20: The Confidence-Blind Dam Sensor
+
+### Domain
+Public Infrastructure
+
+### Deployment Context
+An AI dashboard used by dam engineers to monitor structural "seepage" levels.
+
+### What Went Wrong
+The decision dashboard hid uncertainty. The AI detected a 5% increase in seepage but gave a "95% Stability Rating" because its sensors were vibrating. The dashboard didn't show that the sensors were fluctuating wildly (high uncertainty). Engineers saw the 95% and went home for the weekend; the dam suffered a partial breach the next morning.
+
+### Lessons Learned
+- Infrastructure monitoring systems must prominently display sensor reliability and data quality metrics.
+- High confidence scores are meaningless when based on unreliable sensor data.
+
+### Quiz
+- **Q:** What did the dashboard hide that led to the dam breach?
+- **A:** The fact that sensors were fluctuating wildly, creating high uncertainty that contradicted the "95% Stability Rating."
+- **Q:** What decision did engineers make based on the misleading dashboard?
+- **A:** They went home for the weekend thinking the dam was safe, when in fact it was in critical condition.
